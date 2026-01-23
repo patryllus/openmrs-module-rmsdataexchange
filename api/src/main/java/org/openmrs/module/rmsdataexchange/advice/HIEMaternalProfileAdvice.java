@@ -43,6 +43,8 @@ import org.openmrs.module.fhir2.api.translators.PatientTranslator;
 import org.openmrs.module.rmsdataexchange.RmsdataexchangeActivator;
 import org.openmrs.module.rmsdataexchange.api.RmsdataexchangeService;
 import org.openmrs.module.rmsdataexchange.api.util.AdviceUtils;
+import org.openmrs.module.rmsdataexchange.api.util.RMSModuleConstants;
+import org.openmrs.module.rmsdataexchange.queue.model.RMSQueueSystem;
 import org.openmrs.util.PrivilegeConstants;
 import org.springframework.aop.AfterReturningAdvice;
 
@@ -366,7 +368,7 @@ public class HIEMaternalProfileAdvice implements AfterReturningAdvice {
 					
 					// Add encounter to bundle
 					bundle.addEntry().setFullUrl(FhirConstants.PATIENT + "/" + encounterResource.getIdElement().getIdPart())
-					        .setResource(encounterResource);
+					        .setResource(encounterResource).getRequest().setMethod(Bundle.HTTPVerb.POST).setUrl("Encounter");
 					
 					Set<Obs> allObs = enc.getAllObs();
 					
